@@ -1,0 +1,246 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Powered images of sparse positive semidefinite cones: convexity, block decompositions, and computational complexity"
+  description: >-
+    Main results of Paper III (preprint 1.0), stated with Mathlib definitions only, for a finite
+    simple graph G on a finite type V with edge vectors indexed by G.edgeSet. A feasible
+    correction is a real symmetric A with I + A positive semidefinite and A_ij = 0 whenever i, j
+    are not adjacent (so the diagonal vanishes); Q_r(G) is the set of edge vectors (|A_ij|^r) over
+    feasible corrections and H_r(G) its convex hull; the matching polytope is the convex hull of
+    the incidence vectors of the matchings of G. (1) Theorem 3.1: for r > 0, H_r(G) is a polytope
+    iff G is triangle-free (r >= 2) or every vertex has degree at most one (0 < r < 2); Corollary
+    3.2: H_r(G) is a polytope iff it equals the matching polytope. (2) Theorem 4.1: Q_r(G) is
+    convex iff G is a forest (0 < r < 1), has no theta subgraph, equivalently (for nonempty V) is
+    a cactus (r = 1), is a disjoint union of stars and triangles (1 < r <= 2), or has maximum
+    degree at most one (r > 2). (3) Proposition 2.2 (lifted description of Q_2(K_3)) and Lemma
+    4.2 (Q_r(K_3) convex for 1 < r <= 2). (4) Theorem 5.2: for r >= 2, H_r(G) is the convex hull
+    of the block assignment image U_r(G), for a block list of G (tree-like list of maximal
+    nonseparable vertex sets). (5) Theorem 6.1: if every block is a triangle or triangle-free,
+    H_2(G) is the projection of the system (6.1) (local matching polytopes, one 3 x 3 PSD block
+    per triangle, coupling degree inequalities); Corollary 6.2: if every nonseparable vertex set
+    has at most two vertices or is an induced cycle (cactus), the matching polytopes can be
+    replaced by degree inequalities plus one odd-cycle inequality. (6) Identity (8.1): for r > 0
+    and any tree-like list of vertex sets covering every vertex and every edge (e.g. the blocks),
+    Q_r(G) is the set of x with x_ij = (d_iB d_jB)^(r/2) z^B_ij, z^B in Q_r(G[B]), d >= 0 and
+    sum_{B containing i} d_iB = 1. (7) Theorem 7.2, the reduction: for the complement of H plus k
+    anchors with 0/1 weights, the optimum of sum over anchor edges of A_e^2 equals n iff H has a
+    real orthogonal representation in R^k (attained and supremum forms). (8) Theorem 7.3, the
+    combinatorial content of the two-prism reduction: the gadget value is |V(G)| - 3 = 12|E| for
+    a properly 3-colourable source graph; Appendix A: orthonormal triples a, b, x in R^n with
+    a_i orthogonal to b_i, b_i orthogonal to x_i and projection loss at most 5/43 give each x_i a
+    unique a_j with squared overlap above 1/2; soundness: if every 3-colouring of a multigraph
+    with |E| edges leaves at least delta |E| monochromatic edges (any real delta), every feasible
+    correction has objective at most (1 - 5 delta/172) 12|E|; for delta = 172/2925 this is
+    (1 - 1/585) 12|E|.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO", "math.OC"]
+  msc2020: ["05C50", "90C22", "05C70", "15B48", "52A05", "68V20"]
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "Powered images of sparse positive semidefinite cones: convexity, block decompositions, and computational complexity"
+    authors:
+      - "Juan Pablo Traverso Gianini"
+    id: "doi:10.5281/zenodo.24989840"
+    type: "preprint"
+    location: >-
+      Paper III, Preprint 1.0 (December 8, 2026): Proposition 2.2, Theorem 3.1, Corollary 3.2,
+      Theorem 4.1, Lemma 4.2, Theorem 5.2, Theorem 6.1, Corollary 6.2, Theorem 7.2 (reduction),
+      Theorem 7.3 (gadget completeness and soundness count), identity (8.1), Appendix A
+    relationship: "formalizes"
+    note: >-
+      The author's own preprint; manuscript, formal companion and validation material in
+      preprints/PSD-QUADRATIC-III/ of jtraverso/lovasz-theta (release paper-iii-v1.0). The
+      manuscripts are licensed CC-BY-4.0 and the author's code Apache-2.0 there.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+
+status:
+  scope: >-
+    Eighteen compared statements; the proofs are in the library PSDPowered of this repository
+    (37 modules) and use Edmonds' matching polytope theorem and two Paper II lemmas through the
+    pinned dependency jtraverso/edmonds-matching-polytope (imported, not copied). Hypotheses and
+    caps: Theorems 3.1 and 4.1, Corollary 3.2, Theorem 5.2 (r >= 2), (8.1) (r > 0) and Theorem
+    7.2 hold for every finite simple graph (V may be empty); the cactus row of Theorem 4.1 assumes
+    V nonempty (for empty V the theta row covers it). Theorem 6.1 assumes every nonseparable
+    vertex set is a triangle or triangle-free (equivalent to the paper's hypothesis on blocks);
+    Corollary 6.2 assumes every nonseparable vertex set has at most two vertices or is an induced
+    cycle, and is also stated for an explicit cactus cover. (8.1) needs a list covering every
+    vertex and every edge. Theorem 7.3 is formalized only in its combinatorial part: the gadget
+    value, the Appendix A two-prism estimate and the soundness count with the explicit gap 1/585
+    (delta = 172/2925); the reduction from approximate 3-colouring and the NP-hardness are not.
+    Not formalized: Lemma 2.1, Propositions 2.3 and 2.4, Proposition 5.3, Theorem 7.1 (block
+    tree algorithm), the NP-hardness parts of Theorems 7.2 and 7.3 (Peeters; Austrin, O'Donnell,
+    Tan and Wright), Proposition 7.4 (extension complexity), (8.2), Theorem 8.1 with (8.3) and
+    (8.4), the size count O(|V| + |E|) of Corollary 6.2 (a reading of the explicit system
+    System62) and Section 9. Lemma 5.1 is formalized in the library but not compared.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        Formalized the library PSDPowered (Lean 4.35.0-rc3, Mathlib
+        c55e6e786f49471c72fbddbec5415808896aec1e) under the direction of the author, in several
+        sessions, with local compilation and #print axioms checks; prepared the Mathlib-only
+        Challenge, the definitions module PSDPoweredSpec and the thin Solution wrappers.
+      cost:
+        wall_time: "several sessions, not tracked precisely"
+        spend_usd: "subscription-based"
+        hardware: "author's Windows workstation"
+      prompting_notes: "Instructions from the author."
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    Edge vectors are functions G.edgeSet -> R; the coordinate of an edge s(i, j) is |A_ij|^r,
+    both orientations agreeing by symmetry. "Polyhedral" is IsPolytope (convex hull of a finite
+    set); H_r is compact, so this matches. The matching polytope is the convex hull of matching
+    incidence vectors (Mathlib subgraphs with IsMatching); Edmonds' inequality description is
+    used only in proofs. Blocks: Mathlib has no block theory, so a "block list" is a TreeLike
+    list of vertex sets (each member meets the union of the later members in at most one vertex)
+    whose members are nonseparable (nonempty, connected, no cut vertex when of size at least
+    three) and contain every nonseparable set with at least two vertices; the theorems assert
+    the existence of such a list with the stated identity. G[B] is encoded on the vertex type V
+    (blockGraph, other vertices isolated) and Q_r(G[B]) as corrections of G vanishing outside
+    B x B (localImage). Theta subgraphs and cactus covers are explicit structures (three
+    internally disjoint paths with at most one direct edge; tree-like covers by sets of size at
+    most two or induced cycles). The system (6.1) is written with a 3 x 3 matrix W_B indexed by
+    V and constrained only on B (diagonal lambda_B, symmetric, PSD quadratic form on B); x_ij is
+    p_ij plus (lambda_B + W_B,ij)/2 over triangle members. Theorem 7.2 is stated for the anchor
+    objective sum_i sum_a A(i, a)^2, both attained and as the supremum reductionValue. Theorem
+    7.3: the source instance is a multigraph ends : E -> W x W over a simple graph H (copies
+    E x Fin 2, one per edge end, so T = 12|E|), and the random colouring of the paper is replaced
+    by an exact finite average over all colourings of W; Appendix A replaces the arcsin step by
+    an algebraic inequality on cosines and the Frobenius estimate by coordinate computations in
+    EuclideanSpace, with the same constants 8126/945 and 5/43. (8.1) is stated for tree-like
+    covers of vertices and edges with d indexed by members (d_iB = 0 off B is allowed).
+
+related_formalizations:
+  - id: "PALOMAR-2026-10-28-000010"
+    relationship: "builds-on"
+    note: >-
+      Edmonds' perfect matching polytope and matching polytope (the author's registered entry),
+      used through the pinned dependency jtraverso/edmonds-matching-polytope@94dd85a:
+      MatchingPolytope.edmonds_matching_polytope gives Corollary 3.2 and the cactus blocks of
+      Corollary 6.2.
+  - id: "PALOMAR-2026-12-10-000051"
+    relationship: "builds-on"
+    note: >-
+      Paper II of the series (sparse PSD cones and matching polytopes); its Lean modules in the
+      same pinned dependency are imported: PSDEdmonds.power_convexHull_classification (Paper II
+      Theorem 5.2) for the polytope direction of Theorem 3.1 and Corollary 3.2, and
+      PSDEdmonds.psd_one_add_of_row_sum_le_one for the row r > 2 of Theorem 4.1. No code
+      copied.
+  - id: "PALOMAR-2026-12-10-000054"
+    relationship: "other"
+    note: >-
+      Paper I of the series (robust PSD completion); background for Section 8, no code
+      imported.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    The agent compared each statement with Paper III 1.0 and checked degenerate cases: empty V
+    (Q_r(G) is the single empty edge vector, every row of Theorem 4.1 except the cactus row holds
+    trivially, the empty list is a block list), edgeless graphs, a single edge (Corollary 6.2
+    with |B| = 2), a triangle (IsCycleSet with m = 2 is a triangle member, not a cycle member),
+    |E| = 0 in Theorem 7.3 (no copies, value 0), and delta <= 0 (soundness bound weaker than the
+    upper bound 12|E|). Local builds with lean (no lake build of Mathlib) and #print axioms: no
+    sorry in the Solution, only propext, Classical.choice and Quot.sound. The author wrote the
+    paper and directed the work. No independent human review.
+
+alignment:
+  namespace: "PSDPoweredImages"
+  statements:
+    - source: "Theorem 3.1"
+      lean: "PSDPoweredImages.isPolytope_powerHull_iff"
+      module: "PSDPoweredChallenge"
+      status: "proved"
+    - source: "Corollary 3.2"
+      lean: "PSDPoweredImages.isPolytope_powerHull_iff_eq_matchingHull"
+      module: "PSDPoweredChallenge"
+      status: "proved"
+    - source: "Theorem 4.1"
+      lean: "PSDPoweredImages.theorem_4_1"
+      module: "PSDPoweredChallenge"
+      status: "proved"
+    - source: "Theorem 5.2 (blocks)"
+      lean: "PSDPoweredImages.block_assignment_identity_blocks"
+      module: "PSDPoweredChallenge"
+      status: "proved"
+    - source: "Theorem 6.1 (blocks)"
+      lean: "PSDPoweredImages.theorem_6_1_blocks"
+      module: "PSDPoweredChallenge"
+      status: "proved"
+    - source: "Corollary 6.2 (cactus cover)"
+      lean: "PSDPoweredImages.corollary_6_2_cactus"
+      module: "PSDPoweredChallenge"
+      status: "proved"
+    - source: "Corollary 6.2 (blocks)"
+      lean: "PSDPoweredImages.corollary_6_2_blocks"
+      module: "PSDPoweredChallenge"
+      status: "proved"
+    - source: "Identity (8.1)"
+      lean: "PSDPoweredImages.identity_8_1"
+      module: "PSDPoweredChallenge"
+      status: "proved"
+    - source: "Theorem 7.2, reduction (attained form)"
+      lean: "PSDPoweredImages.reduction_attained_iff"
+      module: "PSDPoweredChallenge"
+      status: "proved"
+    - source: "Theorem 7.2, reduction (optimal value)"
+      lean: "PSDPoweredImages.reductionValue_eq_card_iff"
+      module: "PSDPoweredChallenge"
+      status: "proved"
+    - source: "Proposition 2.2 (lifted system 2.3)"
+      lean: "PSDPoweredImages.mem_sqTri_iff_lift"
+      module: "PSDPoweredChallenge"
+      status: "proved"
+    - source: "Lemma 4.2"
+      lean: "PSDPoweredImages.convex_powTri"
+      module: "PSDPoweredChallenge"
+      status: "proved"
+    - source: "Appendix A (two-prism estimate)"
+      lean: "PSDPoweredImages.two_prism"
+      module: "PSDPoweredChallenge"
+      status: "proved"
+    - source: "Theorem 7.3, gadget value for 3-colourable instances"
+      lean: "PSDPoweredImages.gadget_identity"
+      module: "PSDPoweredChallenge"
+      status: "proved"
+    - source: "Theorem 7.3, upper bound T"
+      lean: "PSDPoweredImages.gadgetObjective_le"
+      module: "PSDPoweredChallenge"
+      status: "proved"
+    - source: "Theorem 7.3, completeness"
+      lean: "PSDPoweredImages.gadget_complete"
+      module: "PSDPoweredChallenge"
+      status: "proved"
+    - source: "Theorem 7.3, soundness count"
+      lean: "PSDPoweredImages.gadget_sound"
+      module: "PSDPoweredChallenge"
+      status: "proved"
+    - source: "Theorem 7.3, gap 1/585"
+      lean: "PSDPoweredImages.gadget_gap"
+      module: "PSDPoweredChallenge"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib and the Lean community.

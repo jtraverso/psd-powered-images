@@ -1,0 +1,156 @@
+
+/-! # The statements -/
+
+namespace PSDPoweredImages
+
+section Graphs
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- **Theorem 3.1.** For `r > 0`, `H_r(G)` is a polytope iff `G` is triangle-free (`r ≥ 2`) or
+a matching (`0 < r < 2`). -/
+theorem isPolytope_powerHull_iff (G : SimpleGraph V) [DecidableRel G.Adj] {r : ℝ} (hr : 0 < r) :
+    IsPolytope (powerHull G r) ↔
+      if 2 ≤ r then (∀ i j k, G.Adj i j → G.Adj j k → ¬ G.Adj k i)
+      else ∀ v, G.degree v ≤ 1 := by
+  sorry
+
+/-- **Corollary 3.2.** For `r > 0`, `H_r(G)` is a polytope iff it is the matching polytope
+`conv{matchings of G}`. -/
+theorem isPolytope_powerHull_iff_eq_matchingHull (G : SimpleGraph V) [DecidableRel G.Adj]
+    {r : ℝ} (hr : 0 < r) :
+    IsPolytope (powerHull G r) ↔ powerHull G r = convexHull ℝ (matchingVectors G) := by
+  sorry
+
+/-- **Theorem 4.1.** Convexity of `Q_r(G)` in the five ranges of `r`. -/
+theorem theorem_4_1 (G : SimpleGraph V) [DecidableRel G.Adj] :
+    (∀ r : ℝ, 0 < r → r < 1 → (Convex ℝ (powerImage G r) ↔ G.IsAcyclic)) ∧
+    (Convex ℝ (powerImage G 1) ↔ IsEmpty (Theta G)) ∧
+    (Nonempty V → (Convex ℝ (powerImage G 1) ↔ IsCactus G)) ∧
+    (∀ r : ℝ, 1 < r → r ≤ 2 → (Convex ℝ (powerImage G r) ↔ StarsAndTriangles G)) ∧
+    (∀ r : ℝ, 2 < r → (Convex ℝ (powerImage G r) ↔ ∀ v, G.degree v ≤ 1)) := by
+  sorry
+
+/-- **Theorem 5.2 (blocks).** For `r ≥ 2`, `H_r(G) = conv U_r(G)` on the blocks of `G`. -/
+theorem block_assignment_identity_blocks (G : SimpleGraph V) {r : ℝ} (hr : 2 ≤ r) :
+    ∃ l : List (Finset V), TreeLike l ∧ (∀ B ∈ l, Nonsep G B) ∧
+      (∀ S : Finset V, Nonsep G S → 2 ≤ S.card → ∃ B ∈ l, S ⊆ B) ∧
+      powerHull G r = convexHull ℝ (assignmentImage G r l) := by
+  sorry
+
+/-- **Theorem 6.1 (blocks).** If every block is a triangle or triangle-free, `H₂(G)` is the
+projection of the system (6.1) on the blocks of `G`. -/
+theorem theorem_6_1_blocks (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hG : ∀ B : Finset V, Nonsep G B → IsTriSet G B ∨ TriFree G B) :
+    ∃ l : List (Finset V), TreeLike l ∧ (∀ B ∈ l, Nonsep G B) ∧
+      (∀ S : Finset V, Nonsep G S → 2 ≤ S.card → ∃ B ∈ l, S ⊆ B) ∧
+      powerHull G 2 = {x | System61 G l x} := by
+  sorry
+
+/-- **Corollary 6.2 (cactus cover).** -/
+theorem corollary_6_2_cactus (G : SimpleGraph V) [DecidableRel G.Adj] (C : CactusCover G) :
+    powerHull G 2 = {x | System62 G C.l x} := by
+  sorry
+
+/-- **Corollary 6.2 (blocks).** If every nonseparable set has at most two vertices or is an
+induced cycle, `H₂(G)` is the projection of the linear-plus-`3 × 3` system `System62` on the
+blocks of `G`. -/
+theorem corollary_6_2_blocks (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hG : ∀ B : Finset V, Nonsep G B →
+      B.card ≤ 2 ∨ ∃ (v : ℕ → V) (m : ℕ), IsCycleSet G B v m) :
+    ∃ l : List (Finset V), TreeLike l ∧ (∀ B ∈ l, Nonsep G B) ∧
+      (∀ S : Finset V, Nonsep G S → 2 ≤ S.card → ∃ B ∈ l, S ⊆ B) ∧
+      powerHull G 2 = {x | System62 G l x} := by
+  sorry
+
+/-- **The identity (8.1).** -/
+theorem identity_8_1 (G : SimpleGraph V) {r : ℝ} (hr : 0 < r) (l : List (Finset V))
+    (hl : TreeLike l) (hcov : ∀ i j, G.Adj i j → ∃ B ∈ l, i ∈ B ∧ j ∈ B)
+    (hcovV : ∀ i, ∃ B ∈ l, i ∈ B) :
+    powerImage G r = splitImage G r l := by
+  sorry
+
+/-- **Theorem 7.2, the reduction (attainment).** -/
+theorem reduction_attained_iff (H : SimpleGraph V) (k : ℕ) :
+    (∃ A, Feasible (reductionGraph H k) A ∧ reductionObjective A = Fintype.card V) ↔
+      ∃ f : V → Fin k → ℝ, (∀ i, f i ≠ 0) ∧ ∀ i j, H.Adj i j → ∑ a, f i a * f j a = 0 := by
+  sorry
+
+/-- **Theorem 7.2, the reduction (optimal value).** -/
+theorem reductionValue_eq_card_iff (H : SimpleGraph V) (k : ℕ) :
+    reductionValue H k = Fintype.card V ↔
+      ∃ f : V → Fin k → ℝ, (∀ i, f i ≠ 0) ∧ ∀ i j, H.Adj i j → ∑ a, f i a * f j a = 0 := by
+  sorry
+
+end Graphs
+
+/-- **Proposition 2.2.** `Q₂(K₃)` is the projection of the lifted system (2.3). -/
+theorem mem_sqTri_iff_lift {p q s : ℝ} : (p, q, s) ∈ sqTri ↔ ∃ l, LiftPSD l p q s := by
+  sorry
+
+/-- **Lemma 4.2.** `Q_r(K₃)` is convex for `1 < r ≤ 2`. -/
+theorem convex_powTri {r : ℝ} (hr1 : 1 < r) (hr2 : r ≤ 2) : Convex ℝ (powTri r) := by
+  sorry
+
+/-- **Appendix A (two-prism bound).** Orthonormal triples `a, b, x` with `a_i ⊥ b_i`,
+`b_i ⊥ x_i` and total projection loss at most `5/43` onto `span a`: every `x_i` has squared
+overlap above `1/2` with exactly one `a_j`. -/
+theorem two_prism {ι : Type*} [Fintype ι] {a b x : Fin 3 → EuclideanSpace ℝ ι}
+    (ha : Orthonormal ℝ a) (hb : Orthonormal ℝ b) (hx : Orthonormal ℝ x)
+    (hab : ∀ i, ⟪a i, b i⟫_ℝ = 0) (hbx : ∀ i, ⟪b i, x i⟫_ℝ = 0)
+    (hL : ∑ i, (1 - ∑ j, ⟪a j, b i⟫_ℝ ^ 2) + ∑ i, (1 - ∑ j, ⟪a j, x i⟫_ℝ ^ 2) ≤ 5 / 43)
+    (i : Fin 3) : ∃! j, 1 / 2 < ⟪a j, x i⟫_ℝ ^ 2 := by
+  sorry
+
+section Gadget
+
+variable {W : Type*} {C : Type*} [Fintype C] [DecidableEq C]
+
+/-- **Theorem 7.3, completeness.** A proper 3-coloring of `H` gives the value `|V(G)| - 3`. -/
+theorem gadget_identity (H : SimpleGraph W) (own : C → W) (κ : W → Fin 3)
+    (hκ : ∀ u v, H.Adj u v → κ u ≠ κ v) :
+    IsGreatest (gadgetObjective '' {A | Feasible (gadgetGraph H own) A})
+      ((Fintype.card (GVert C) : ℝ) - 3) := by
+  sorry
+
+/-- **Theorem 7.3, upper bound.** -/
+theorem gadgetObjective_le {H : SimpleGraph W} {own : C → W}
+    {A : Matrix (GVert C) (GVert C) ℝ} (hA : Feasible (gadgetGraph H own) A) :
+    gadgetObjective A ≤ 6 * Fintype.card C := by
+  sorry
+
+/-- **Theorem 7.3, completeness (attained value).** -/
+theorem gadget_complete (H : SimpleGraph W) (own : C → W) (κ : W → Fin 3)
+    (hκ : ∀ u v, H.Adj u v → κ u ≠ κ v) :
+    ∃ A, Feasible (gadgetGraph H own) A ∧ gadgetObjective A = 6 * Fintype.card C := by
+  sorry
+
+end Gadget
+
+section Sound
+
+variable {W : Type*} [Fintype W] [DecidableEq W] {E : Type*} [Fintype E] [DecidableEq E]
+
+/-- **Theorem 7.3, soundness.** If every 3-coloring of the multigraph `(W, E, ends)` leaves at
+least `δ |E|` monochromatic edges, every feasible correction of the gadget has objective at most
+`(1 - 5δ/172) · 12|E|`. -/
+theorem gadget_sound (H : SimpleGraph W) (ends : E → W × W)
+    (hends : ∀ e, H.Adj (ends e).1 (ends e).2) {δ : ℝ}
+    (hδ : ∀ κ : W → Fin 3, δ * Fintype.card E ≤ monoCount ends κ)
+    {A : Matrix (GVert (E × Fin 2)) (GVert (E × Fin 2)) ℝ}
+    (hA : Feasible (gadgetGraph H (edgeOwn ends)) A) :
+    gadgetObjective A ≤ (1 - 5 * δ / 172) * (12 * Fintype.card E) := by
+  sorry
+
+/-- **Theorem 7.3, the gap** for `δ = 172/2925`: `(1 - 1/585) · 12|E|`. -/
+theorem gadget_gap (H : SimpleGraph W) (ends : E → W × W)
+    (hends : ∀ e, H.Adj (ends e).1 (ends e).2)
+    (hδ : ∀ κ : W → Fin 3, 172 / 2925 * (Fintype.card E : ℝ) ≤ monoCount ends κ)
+    {A : Matrix (GVert (E × Fin 2)) (GVert (E × Fin 2)) ℝ}
+    (hA : Feasible (gadgetGraph H (edgeOwn ends)) A) :
+    gadgetObjective A ≤ (1 - 1 / 585) * (12 * Fintype.card E) := by
+  sorry
+
+end Sound
+
+end PSDPoweredImages

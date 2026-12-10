@@ -1,0 +1,20 @@
+import PSDPoweredSolution
+
+#print axioms PSDPoweredImages.isPolytope_powerHull_iff
+#print axioms PSDPoweredImages.isPolytope_powerHull_iff_eq_matchingHull
+#print axioms PSDPoweredImages.theorem_4_1
+#print axioms PSDPoweredImages.block_assignment_identity_blocks
+#print axioms PSDPoweredImages.theorem_6_1_blocks
+#print axioms PSDPoweredImages.corollary_6_2_cactus
+#print axioms PSDPoweredImages.corollary_6_2_blocks
+#print axioms PSDPoweredImages.identity_8_1
+#print axioms PSDPoweredImages.reduction_attained_iff
+#print axioms PSDPoweredImages.reductionValue_eq_card_iff
+#print axioms PSDPoweredImages.mem_sqTri_iff_lift
+#print axioms PSDPoweredImages.convex_powTri
+#print axioms PSDPoweredImages.two_prism
+#print axioms PSDPoweredImages.gadget_identity
+#print axioms PSDPoweredImages.gadgetObjective_le
+#print axioms PSDPoweredImages.gadget_complete
+#print axioms PSDPoweredImages.gadget_sound
+#print axioms PSDPoweredImages.gadget_gap
