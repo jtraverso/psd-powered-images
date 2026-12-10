@@ -86,7 +86,10 @@ status:
     System62) and Section 9. Lemma 5.1 is formalized in the library but not compared.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
 
 automation:
   methods:
